@@ -410,7 +410,7 @@ except ImportError:  # pragma: no cover - the box always has FastAPI
 # selftest
 # --------------------------------------------------------------------------- #
 def selftest() -> int:
-    global QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S
+    global QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S, BRAIN
     fails: List[str] = []
 
     def ok(cond: bool, name: str) -> None:
@@ -419,6 +419,7 @@ def selftest() -> int:
             fails.append(name)
 
     saved = (QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S)
+    saved_brain = BRAIN
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         QUEUE_FILE, FLAG_FILE, STATE_DIR = td / "needs-you.json", td / "flag", td / "state"
@@ -651,6 +652,47 @@ def selftest() -> int:
             subprocess.Popen = real
 
         # 8. the route itself, when FastAPI's TestClient is here
+        # 7. the REAL needs-you-write on a COPY: one card per word, the card state each word leaves
+        real_writer = Path(os.environ.get("FLEET_REAL_WRITER") or (HOME / "brain" / "tools" / "needs-you-write"))
+        if not real_writer.exists():
+            print("  skip real-writer checks (no needs-you-write at " + str(real_writer) + ")")
+        else:
+            def sh(*a, cwd=None):
+                return subprocess.run(a, cwd=cwd, capture_output=True, text=True,
+                                      env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                                           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"})
+            hub, work = td / "hub.git", td / "work"
+            sh("git", "init", "-q", "--bare", "-b", "master", str(hub))
+            sh("git", "clone", "-q", str(hub), str(work))
+            (work / "tools").mkdir()
+            (work / "queue").mkdir()
+            for f in ("needs-you-write", "word_actions.py"):
+                (work / "tools" / f).write_bytes((real_writer.parent / f).read_bytes())
+            (work / "tools" / "needs-you-write").chmod(0o755)
+            cards = [{"id": f"copy-{w}-2026-01-01", "priority": 2, "title": f"Copy card {w}", "why": "a copy",
+                      "command": "", "since": "2026-01-01", "source": "selftest", "owner": "karl", "done": False,
+                      "steps": "none", "check": "none", "tier": 1, "options": ["approve", "change", "reject"]}
+                     for w in ("approve", "change", "reject")]
+            (work / "queue" / "needs-you.json").write_text(json.dumps({"schema": 1, "items": cards}, indent=1))
+            (work / "queue" / "tasks.json").write_text(json.dumps({"schema": 1, "tasks": []}, indent=1))
+            sh("git", "add", "-A", cwd=work)
+            sh("git", "commit", "-qm", "copy", cwd=work)
+            sh("git", "push", "-q", "origin", "HEAD:master", cwd=work)
+            BRAIN, QUEUE_FILE, WRITER = work, work / "queue" / "needs-you.json", work / "tools" / "needs-you-write"
+            _USED.clear()
+            for w in ("approve", "change", "reject"):
+                card = next(i for i in json.loads(QUEUE_FILE.read_text())["items"] if i["id"] == f"copy-{w}-2026-01-01")
+                o = offer(card)
+                st, r = answer({"id": card["id"], "word": w, "exp": o["exp"], "token": o["tokens"][w]},
+                               client="127.0.0.1", key=KEY)
+                sh("git", "pull", "-q", "--ff-only", "origin", "master", cwd=work)
+                got = next(i for i in json.loads(QUEUE_FILE.read_text())["items"] if i["id"] == card["id"])
+                ok(st == 200 and r["ok"] and got.get("done") is True and got.get("answer") == w
+                   and got.get("doneBy") == f"karl \u2014 page {w}",
+                   f"real writer on a copy: `{w}` leaves the card done, answer={w}, doneBy karl - page {w} (http {st}, {got.get('doneBy')!r})")
+            BRAIN = saved_brain
+            QUEUE_FILE, WRITER = saved[0], saved[4]
+
         try:
             from fastapi import FastAPI
             from fastapi.testclient import TestClient
@@ -686,6 +728,7 @@ def selftest() -> int:
         except ImportError:
             print("  skip route checks (no FastAPI TestClient here)")
     QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S = saved
+    BRAIN = saved_brain
     print(f"selftest: {'PASS' if not fails else 'FAIL'} — {len(fails)} failure(s)")
     return 0 if not fails else 1
 
