@@ -353,6 +353,12 @@ def answer(body: Any, client: Optional[str] = None, now: Optional[int] = None,
             for t, e in list(_USED.items()):
                 if e < time.time():
                     _USED.pop(t, None)
+            if card.get("test") is True:
+                # A TEST CARD NEVER COUNTS: the full path above ran (key, token, words), but nothing is
+                # written to the vault; the log line says test, so no counter may read it as an answer.
+                L("test-not-counted", cid, word, "a test card: validated, nothing written, never counted")
+                return 200, {"ok": True, "verdict": "test-not-counted", "id": cid, "word": word,
+                             "detail": "test card: nothing written"}
             rc, out = (writer or run_writer)(cid, word)
             status, verdict = WRITER_VERDICT.get(rc, (502, f"writer exit {rc}"))
             L(verdict, cid, word, out.splitlines()[-1] if out else "")
@@ -425,6 +431,7 @@ def selftest() -> int:
             {"id": "beta-2026-01-01", "title": "Retry the job", "tier": 1, "options": ["retry", "drop"]},
             {"id": "gamma-2026-01-01", "title": "Old", "tier": 1, "options": ["done"], "done": True, "answer": "done"},
             {"id": "delta-2026-01-01", "title": "Odd words", "tier": 1, "options": ["Keep It", "go"]},
+            {"id": "test-2026-01-01", "title": "Test card", "tier": 1, "options": ["approve", "reject", "change"], "test": True},
         ]}
         QUEUE_FILE.write_text(json.dumps(q))
         calls: List[Tuple[str, str]] = []
@@ -535,6 +542,14 @@ def selftest() -> int:
            "no token ever reaches the log")
         st, r = A(base)
         ok(st == 409 and len(calls) == 1, "a replay of the same offer is refused")
+
+        # 4b. a test card runs the whole path but never reaches the writer and is logged as not counted
+        ot = offer(items_now := next(i for i in json.loads(QUEUE_FILE.read_text())["items"] if i["id"] == "test-2026-01-01"))
+        n0 = len(calls)
+        for w in ("approve", "change", "reject"):
+            st, r = A({"id": "test-2026-01-01", "word": w, "exp": ot["exp"], "token": ot["tokens"][w]})
+            ok(st == 200 and r["verdict"] == "test-not-counted", f"test card, `{w}`: answered, not counted")
+        ok(len(calls) == n0 and lines()[-1]["verdict"] == "test-not-counted", "a test card never reaches the writer")
 
         # 5. tier 3: the first click writes nothing and returns a confirm; only the second is handed on
         oa = offer(items["alpha-2026-01-01"])
