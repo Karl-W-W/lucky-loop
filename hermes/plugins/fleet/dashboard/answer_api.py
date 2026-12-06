@@ -353,6 +353,12 @@ def answer(body: Any, client: Optional[str] = None, now: Optional[int] = None,
             for t, e in list(_USED.items()):
                 if e < time.time():
                     _USED.pop(t, None)
+            if card.get("test") is True:
+                # A TEST CARD NEVER COUNTS: the full path above ran (key, token, words), but nothing is
+                # written to the vault; the log line says test, so no counter may read it as an answer.
+                L("test-not-counted", cid, word, "a test card: validated, nothing written, never counted")
+                return 200, {"ok": True, "verdict": "test-not-counted", "id": cid, "word": word,
+                             "detail": "test card: nothing written"}
             rc, out = (writer or run_writer)(cid, word)
             status, verdict = WRITER_VERDICT.get(rc, (502, f"writer exit {rc}"))
             L(verdict, cid, word, out.splitlines()[-1] if out else "")
@@ -404,7 +410,7 @@ except ImportError:  # pragma: no cover - the box always has FastAPI
 # selftest
 # --------------------------------------------------------------------------- #
 def selftest() -> int:
-    global QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S
+    global QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S, BRAIN
     fails: List[str] = []
 
     def ok(cond: bool, name: str) -> None:
@@ -413,6 +419,7 @@ def selftest() -> int:
             fails.append(name)
 
     saved = (QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S)
+    saved_brain = BRAIN
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         QUEUE_FILE, FLAG_FILE, STATE_DIR = td / "needs-you.json", td / "flag", td / "state"
@@ -425,6 +432,7 @@ def selftest() -> int:
             {"id": "beta-2026-01-01", "title": "Retry the job", "tier": 1, "options": ["retry", "drop"]},
             {"id": "gamma-2026-01-01", "title": "Old", "tier": 1, "options": ["done"], "done": True, "answer": "done"},
             {"id": "delta-2026-01-01", "title": "Odd words", "tier": 1, "options": ["Keep It", "go"]},
+            {"id": "test-2026-01-01", "title": "Test card", "tier": 1, "options": ["approve", "reject", "change"], "test": True},
         ]}
         QUEUE_FILE.write_text(json.dumps(q))
         calls: List[Tuple[str, str]] = []
@@ -536,6 +544,14 @@ def selftest() -> int:
         st, r = A(base)
         ok(st == 409 and len(calls) == 1, "a replay of the same offer is refused")
 
+        # 4b. a test card runs the whole path but never reaches the writer and is logged as not counted
+        ot = offer(items_now := next(i for i in json.loads(QUEUE_FILE.read_text())["items"] if i["id"] == "test-2026-01-01"))
+        n0 = len(calls)
+        for w in ("approve", "change", "reject"):
+            st, r = A({"id": "test-2026-01-01", "word": w, "exp": ot["exp"], "token": ot["tokens"][w]})
+            ok(st == 200 and r["verdict"] == "test-not-counted", f"test card, `{w}`: answered, not counted")
+        ok(len(calls) == n0 and lines()[-1]["verdict"] == "test-not-counted", "a test card never reaches the writer")
+
         # 5. tier 3: the first click writes nothing and returns a confirm; only the second is handed on
         oa = offer(items["alpha-2026-01-01"])
         ok(oa["confirm"] and oa["tokens"]["hold"], "tier 3 offer says a confirm is needed")
@@ -636,6 +652,48 @@ def selftest() -> int:
             subprocess.Popen = real
 
         # 8. the route itself, when FastAPI's TestClient is here
+        # 7. the REAL needs-you-write on a COPY: one card per word, the card state each word leaves
+        real_writer = Path(os.environ.get("FLEET_REAL_WRITER") or (HOME / "brain" / "tools" / "needs-you-write"))
+        if not real_writer.exists():
+            print("  skip real-writer checks (no needs-you-write at " + str(real_writer) + ")")
+        else:
+            def sh(*a, cwd=None):
+                return subprocess.run(a, cwd=cwd, capture_output=True, text=True,
+                                      env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                                           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"})
+            hub, work = td / "hub.git", td / "work"
+            sh("git", "init", "-q", "--bare", "-b", "master", str(hub))
+            sh("git", "clone", "-q", str(hub), str(work))
+            (work / "tools").mkdir()
+            (work / "queue").mkdir()
+            for f in ("needs-you-write", "word_actions.py"):
+                (work / "tools" / f).write_bytes((real_writer.parent / f).read_bytes())
+            (work / "tools" / "needs-you-write").chmod(0o755)
+            cards = [{"id": f"copy-{w}-2026-01-01", "priority": 2, "title": f"Copy card {w}", "why": "a copy",
+                      "command": "", "since": "2026-01-01", "source": "selftest", "owner": "karl", "done": False,
+                      "steps": "none", "check": "none", "tier": 1, "options": ["approve", "change", "reject"]}
+                     for w in ("approve", "change", "reject")]
+            (work / "queue" / "needs-you.json").write_text(json.dumps({"schema": 1, "items": cards}, indent=1))
+            (work / "queue" / "tasks.json").write_text(json.dumps({"schema": 1, "tasks": []}, indent=1))
+            sh("git", "add", "-A", cwd=work)
+            sh("git", "commit", "-qm", "copy", cwd=work)
+            sh("git", "push", "-q", "origin", "HEAD:master", cwd=work)
+            tmp_q, tmp_w = QUEUE_FILE, WRITER
+            BRAIN, QUEUE_FILE, WRITER = work,work / "queue" / "needs-you.json", work / "tools" / "needs-you-write"
+            _USED.clear()
+            for w in ("approve", "change", "reject"):
+                card = next(i for i in json.loads(QUEUE_FILE.read_text())["items"] if i["id"] == f"copy-{w}-2026-01-01")
+                o = offer(card)
+                st, r = answer({"id": card["id"], "word": w, "exp": o["exp"], "token": o["tokens"][w]},
+                               client="127.0.0.1", key=KEY)
+                sh("git", "pull", "-q", "--ff-only", "origin", "master", cwd=work)
+                got = next(i for i in json.loads(QUEUE_FILE.read_text())["items"] if i["id"] == card["id"])
+                ok(st == 200 and r["ok"] and got.get("done") is True and got.get("answer") == w
+                   and got.get("doneBy") == f"karl \u2014 page {w}",
+                   f"real writer on a copy: `{w}` leaves the card done, answer={w}, doneBy karl - page {w} (http {st}, {got.get('doneBy')!r})")
+            BRAIN = saved_brain
+            QUEUE_FILE, WRITER = tmp_q, tmp_w
+
         try:
             from fastapi import FastAPI
             from fastapi.testclient import TestClient
@@ -671,6 +729,7 @@ def selftest() -> int:
         except ImportError:
             print("  skip route checks (no FastAPI TestClient here)")
     QUEUE_FILE, FLAG_FILE, STATE_DIR, CHANNEL_FILE, WRITER, WRITER_TIMEOUT_S = saved
+    BRAIN = saved_brain
     print(f"selftest: {'PASS' if not fails else 'FAIL'} — {len(fails)} failure(s)")
     return 0 if not fails else 1
 
