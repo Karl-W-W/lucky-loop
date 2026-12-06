@@ -678,7 +678,8 @@ def selftest() -> int:
             sh("git", "add", "-A", cwd=work)
             sh("git", "commit", "-qm", "copy", cwd=work)
             sh("git", "push", "-q", "origin", "HEAD:master", cwd=work)
-            BRAIN, QUEUE_FILE, WRITER = work, work / "queue" / "needs-you.json", work / "tools" / "needs-you-write"
+            tmp_q, tmp_w = QUEUE_FILE, WRITER
+            BRAIN, QUEUE_FILE, WRITER = work,work / "queue" / "needs-you.json", work / "tools" / "needs-you-write"
             _USED.clear()
             for w in ("approve", "change", "reject"):
                 card = next(i for i in json.loads(QUEUE_FILE.read_text())["items"] if i["id"] == f"copy-{w}-2026-01-01")
@@ -691,7 +692,7 @@ def selftest() -> int:
                    and got.get("doneBy") == f"karl \u2014 page {w}",
                    f"real writer on a copy: `{w}` leaves the card done, answer={w}, doneBy karl - page {w} (http {st}, {got.get('doneBy')!r})")
             BRAIN = saved_brain
-            QUEUE_FILE, WRITER = saved[0], saved[4]
+            QUEUE_FILE, WRITER = tmp_q, tmp_w
 
         try:
             from fastapi import FastAPI
