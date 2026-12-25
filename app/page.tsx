@@ -139,8 +139,8 @@ export default function Home() {
               * items", missed on the first pass at it: one of the recorded
               * passes ran on a fabricated document. Counted, not characterised. */}
             Nothing to install: a loop is set up and tended for you, on infrastructure we
-            operate. {passCount === "one pass" ? "One pass has" : `${runs.length} passes have`} run
-            on its operator&rsquo;s own admin, the next ones happen in public, and the build is
+            operate. {passCount === "one pass" ? "One pass has" : `${runs.length} passes have`}{" "}
+            run on its operator&rsquo;s own admin, the next ones happen in public, and the build is
             open to read.{" "}
             {scheduledCount > 0
               ? "The loop runs on a schedule and writes what it did back to its operator's vault."
