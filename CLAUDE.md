@@ -26,7 +26,8 @@ mail, bills or admin in public text.
   `lucky-loop-for-hermes`. Change both together. `PACK_PUBLIC` turns true only when that
   repository is really public.
 - `"offered": false` in `data/pricing.json` is the switch. While it is false the legal gate
-  refuses a legal page that names a price, a paid product or a payment provider. Selling
+  refuses a legal page that names a price, a paid product or a payment provider, and any
+  extra field in that file (`scripts/legal-offer.mjs`, tests: `npm run test:legal`). Selling
   again means restoring the earlier price card, terms and privacy text from the git history.
 
 The next section is the state before that day; its rules on content, privacy and the

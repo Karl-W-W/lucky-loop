@@ -12,6 +12,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { notOfferedProblems, offerHits } from "./legal-offer.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGES = ["impressum", "datenschutz", "agb", "kontakt"];
@@ -41,7 +42,7 @@ const pricing = JSON.parse(read("data/pricing.json") || "{}");
 // `offered: false` must be written out; a missing field is not "nothing for sale".
 const selling = pricing.offered !== false;
 if (selling && typeof pricing.hosted !== "object" && typeof pricing.setup !== "object") problems.push("data/pricing.json: neither `offered: false` nor an offer");
-if (!selling) for (const k of ["hosted", "setup", "paymentLink", "methods"]) if (k in pricing) problems.push(`data/pricing.json: "${k}" is set although offered is false`);
+if (!selling) for (const p of notOfferedProblems(pricing)) problems.push(`data/pricing.json: ${p}`);
 if (selling) {
 if (pricing.currency !== "EUR") problems.push("data/pricing.json: currency must be EUR");
 if (pricing.audience !== "business") problems.push("data/pricing.json: audience must be \"business\" (B2B only, Karl 2026-09-22)");
@@ -74,11 +75,9 @@ for (const page of ["impressum", "kontakt"]) {
   if (impressum.phone && /Telefonnummer gibt es nicht|no phone (line|number)/i.test(s)) problems.push(`content/legal/${page}.md: says there is no phone, but data/impressum.json has one`);
 }
 // Nothing for sale: no legal page may still name a price, a paid product or a payment provider.
-const OFFER_WORDS = [/€\s?\d|\d\s?(€|EUR|Euro)\b/i, /Lucky Loop Hosted/i, /Stripe/i, /\bSEPA\b/i, /Einrichtungsgebühr|setup fee/i, /Monatsgebühr|per month|pro Monat/i];
-if (!selling) for (const page of PAGES) for (const re of OFFER_WORDS) {
-  const hit = (texts[page] || "").match(re);
-  if (hit) problems.push(`content/legal/${page}.md: says "${hit[0]}", but data/pricing.json says nothing is offered`);
-}
+// What counts as one is in scripts/legal-offer.mjs, with its own tests.
+if (!selling) for (const page of PAGES) for (const hit of offerHits(texts[page] || ""))
+  problems.push(`content/legal/${page}.md: says "${hit}", but data/pricing.json says nothing is offered`);
 // The AGB must carry the same amounts the price card shows.
 if (selling && texts.agb) {
   const m = String(pricing.hosted?.monthlyEur ?? ""), s = String(pricing.setup?.fromEur ?? "");

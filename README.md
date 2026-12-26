@@ -3,7 +3,7 @@
 This is the source of the Lucky Loop website, <https://lucky-loop-one.vercel.app>, and of some tools its owner runs.
 
 **Lucky Loop is an early preview: six pages for the app of [Hermes Agent](https://github.com/NousResearch/hermes-agent).**
-They show your goals and their numbers, the decisions that wait for you, and the agents on your machine. They only show.
+They show your goals and their numbers, the decisions that wait for you, and the agents you run in [herdr](https://herdr.dev), which is optional. They only show.
 They run no loops yet; agents that keep working until a goal is reached come later, without a date.
 
 **The preview is not in this repository.** It has its own, `Karl-W-W/lucky-loop-for-hermes`. The website links to it once it

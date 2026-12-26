@@ -10,7 +10,12 @@ export const PACK_PUBLIC = false;
 /* One sentence for the search result, the link preview and the page head. */
 export const PREVIEW_TITLE = "Lucky Loop: an early preview for Hermes Agent";
 export const PREVIEW_DESCRIPTION =
-  "Six pages for the Hermes Agent app: your goals, the decisions that wait for you, and the agents on your machine. They only show. No loops yet.";
+  "Six pages for the Hermes Agent app: your goals, the decisions that wait for you, and the agents you run in herdr. They only show. No loops yet.";
+
+/* Where the preview was tried. The only place on the site that names it, so a
+ * new try (a Mac, say) changes these lines and nothing else. */
+export const HERMES_VERSION = "1.1.1";
+const TRIED_ON = `Linux only: Hermes ${HERMES_VERSION}, in the desktop window and in the browser version of the app. macOS and Windows were not tried.`;
 
 export const PREVIEW_PAGES: { name: string; shows: string }[] = [
   {
@@ -20,7 +25,7 @@ export const PREVIEW_PAGES: { name: string; shows: string }[] = [
   },
   {
     name: "Agents in herdr",
-    shows: "Every agent you run in herdr, a terminal for agents, sorted by what it is doing right now.",
+    shows: "Every agent you run in herdr, a terminal for agents, sorted by what it is doing right now. herdr is optional: without it this page stays empty and the others work.",
   },
   {
     name: "Decisions",
@@ -55,6 +60,6 @@ export const PREVIEW_LIMITS: { name: string; says: string }[] = [
   },
   {
     name: "Tested on",
-    says: "One setup: Linux (Ubuntu, ARM), Hermes 1.0.8 and herdr 0.9.3, in the browser version of the app. macOS, Windows and the desktop window were not tried.",
+    says: TRIED_ON,
   },
 ];

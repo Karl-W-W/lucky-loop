@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LoopMark from "./components/site/LoopMark";
 import SiteFooter from "./components/site/SiteFooter";
-import { PACK_PUBLIC, PACK_URL, PREVIEW_DESCRIPTION, PREVIEW_LIMITS, PREVIEW_PAGES, PREVIEW_TITLE } from "./lib/preview";
+import { HERMES_VERSION, PACK_PUBLIC, PACK_URL, PREVIEW_DESCRIPTION, PREVIEW_LIMITS, PREVIEW_PAGES, PREVIEW_TITLE } from "./lib/preview";
 
 // Karl's ruling of 2026-10-02: /war and /loop left the public site (see the
 // redirects in next.config.ts).
@@ -37,8 +37,8 @@ export default function Home() {
           <p className="ll-lead">
             Lucky Loop adds six pages to the app of{" "}
             <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>. They show your
-            goals and their numbers, the decisions that wait for you, and the agents at work on your
-            machine.
+            goals and their numbers, the decisions that wait for you, and the agents you run in{" "}
+            <a href="https://herdr.dev">herdr</a>, a terminal for agents.
           </p>
           <p className="ll-lead">
             <strong>This is an early preview. The pages only show. They run no loops yet:</strong>{" "}
@@ -88,7 +88,7 @@ export default function Home() {
             <h2 id="ll-try" className="ll-h2">
               Try it
             </h2>
-            <p className="ll-note">Hermes 1.0.8 · git · Python 3.9 or newer</p>
+            <p className="ll-note">Hermes {HERMES_VERSION} · git · Python 3.9 or newer</p>
           </div>
           <p className="ll-cta-note">
             One command puts the pages in, and one takes them out again. A made-up sample comes with

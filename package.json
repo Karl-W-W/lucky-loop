@@ -27,6 +27,7 @@
     "drop:realm": "node scripts/drop-realm.mjs",
     "sync:failures": "node scripts/sync-failures.mjs",
     "check:mcp": "node scripts/check-mcp-invariant.mjs",
+    "test:legal": "node --test scripts/legal-offer.test.mjs",
     "check:legal": "node scripts/check-legal.mjs",
     "sync:agents": "node scripts/sync-agent-liveness.mjs",
     "sync:ops": "node scripts/sync-ops.mjs"
