@@ -80,7 +80,7 @@ body {
  * Design system carried over from the retired luckyloop-site: field/ink/pine/
  * clover/brass, ONE light theme page-wide, ALL-SHARP corners, hairline rules,
  * sans for display and mono for ledger-ish labels. Brass has a budget of
- * exactly two uses on the page: .ll-brass-tick and .ll-closer-rule.
+ * exactly two uses on the page: .ll-price-rule and .ll-closer-rule.
  * ------------------------------------------------------------------------- */
 .ll-home {
   color-scheme: light;
@@ -230,73 +230,6 @@ body {
   color: var(--ll-ink-2);
 }
 
-/* --- the loop rail -------------------------------------------------------- */
-.ll-home .ll-rail {
-  display: grid;
-  grid-template-columns: 1fr;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.ll-home .ll-rail-node {
-  display: flex;
-  flex-direction: column;
-  gap: 0.0625rem;
-  padding: 0.625rem 0 0.625rem 0.875rem;
-  border-left: 1px solid var(--ll-hairline);
-}
-
-.ll-home .ll-rail-index {
-  font-family: var(--ll-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--ll-ink-2);
-}
-
-.ll-home .ll-rail-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ll-pine);
-}
-
-.ll-home .ll-rail-hint {
-  font-size: 0.875rem;
-  color: var(--ll-ink-2);
-}
-
-.ll-home .ll-rail-return {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.125rem;
-  font-family: var(--ll-mono);
-  font-size: 0.75rem;
-  color: var(--ll-ink-2);
-}
-
-.ll-home .ll-brass-tick {
-  width: 0.5rem;
-  height: 0.5rem;
-  flex: none;
-  background: var(--ll-brass);
-}
-
-@media (min-width: 45rem) {
-  .ll-home .ll-rail {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-top: 1px solid var(--ll-hairline);
-  }
-
-  .ll-home .ll-rail-node {
-    padding: 0.875rem 0.75rem 0.25rem 0.875rem;
-  }
-
-  .ll-home .ll-rail-return {
-    justify-content: flex-end;
-  }
-}
-
 /* --- where to look -------------------------------------------------------- */
 .ll-home .ll-strip {
   border: 1px solid var(--ll-hairline);
@@ -321,6 +254,19 @@ body {
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ll-pine);
+}
+
+/* Rows whose names are longer than one word: one column for all of them. */
+.ll-home .ll-strip--wide .ll-strip-key {
+  min-width: 9.5rem;
+}
+
+.ll-home .ll-cta-note--next {
+  margin-top: 0.75rem;
+}
+
+.ll-home .ll-offer-note {
+  margin-bottom: 1.25rem;
 }
 
 .ll-home .ll-strip-key--pending {

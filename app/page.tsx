@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LoopMark from "./components/site/LoopMark";
-import LoopRail from "./components/site/LoopRail";
 import PricingCard from "./components/site/PricingCard";
 import SiteFooter from "./components/site/SiteFooter";
-import { REPO_PUBLIC, getObjectives } from "./war/data";
-import { getRuns } from "./loop/data";
+import { PACK_PUBLIC, PACK_URL, PREVIEW_DESCRIPTION, PREVIEW_LIMITS, PREVIEW_PAGES, PREVIEW_TITLE } from "./lib/preview";
+import { getObjectives } from "./war/data";
 
 // Karl's ruling of 2026-10-02: /war and /loop left the public site (see the
 // redirects in next.config.ts), and the one-time Setup is sold before Hosted.
-// The pass counts below are still derived from data/loop-runs.json.
-const runs = getRuns();
-const scheduledCount = runs.filter((r) => r.trigger === "schedule").length;
-
-// Every "one pass recorded" on this page used to be a string literal, in
-// three places. They would have kept saying "one" after the second pass —
-// the exact shape of the countdown bug: a derived display with no state for
-// what happens next.
-const passCount = runs.length === 1 ? "one pass" : `${runs.length} passes`;
+// Karl's choice of 2026-12-26: the first public launch is the six pages for
+// Hermes as an early preview, and the page says plainly that loops come later.
 
 /* Real-document vs fixture counts come from the derivation
  * scripts/gen-okr-derived.mjs writes into data/okrs.json O3/KR1 at build, the
@@ -32,9 +24,8 @@ const fixturePasses = derived ? (derived as { fixturesExcluded?: number }).fixtu
 const docTypes = derived ? ((derived as { docTypes?: string[] }).docTypes ?? []) : [];
 
 export const metadata: Metadata = {
-  title: "Lucky Loop — an agent harness for the admin you'd rather not do",
-  description:
-    "Lucky Loop is an agent harness: a loop that perceives, decides, acts, evaluates and adapts, pointed at the admin that piles up. Built in the open.",
+  title: PREVIEW_TITLE,
+  description: PREVIEW_DESCRIPTION,
 };
 
 export default function Home() {
@@ -45,36 +36,94 @@ export default function Home() {
           <LoopMark className="ll-mark" />
           <span className="ll-wordmark">Lucky Loop</span>
           <nav className="ll-masthead-nav" aria-label="Primary">
+            <a href="#preview">Preview</a>
             <a href="#pricing">Pricing</a>
             <Link href="/kontakt">Contact</Link>
           </nav>
         </header>
 
         <section className="ll-hero" aria-labelledby="ll-title">
-          <p className="ll-eyebrow">Agent harness</p>
+          <p className="ll-eyebrow">Early preview</p>
           <h1 id="ll-title" className="ll-h1">
-            An agent harness for the admin you&rsquo;d rather not do.
+            See your goals, your decisions and your agents in one place.
           </h1>
           <p className="ll-lead">
-            A harness is the scaffolding an agent runs inside: perceive, decide,
-            act, evaluate, adapt. Lucky Loop points that loop at the work that
-            piles up — mail, bills, admin.
+            Lucky Loop adds six pages to the app of{" "}
+            <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>. They show your
+            goals and their numbers, the decisions that wait for you, and the agents at work on your
+            machine.
           </p>
-          {/* 2026-11-13: the sentence that called the War Room "public and live"
-            * and pointed at /loop for each pass left with the dashboards, and
-            * the hero's Hosted-only price line left because Setup is sold
-            * first now (Karl, 2026-10-02). Removed, not reworded. */}
-          <p className="ll-thesis">Luck as an engineered outcome.</p>
+          <p className="ll-lead">
+            <strong>This is an early preview. The pages only show. They run no loops yet:</strong>{" "}
+            agents that keep working until a goal is reached come later.
+          </p>
         </section>
 
-        <section className="ll-section" aria-labelledby="ll-loop">
+        <section className="ll-section" id="preview" aria-labelledby="ll-pages">
           <div className="ll-section-head">
-            <h2 id="ll-loop" className="ll-h2">
-              The loop
+            <h2 id="ll-pages" className="ll-h2">
+              The six pages
             </h2>
-            <p className="ll-note">Five nodes · {passCount} recorded</p>
+            <p className="ll-note">What they do today</p>
           </div>
-          <LoopRail />
+          <div className="ll-strip ll-strip--wide">
+            {PREVIEW_PAGES.map((p) => (
+              <div key={p.name} className="ll-strip-row">
+                <span className="ll-strip-key">{p.name}</span>
+                <p className="ll-strip-val">{p.shows}</p>
+              </div>
+            ))}
+          </div>
+          <p className="ll-sub">
+            Goals, numbers and decisions come from plain files in a git repository of your own. The
+            pages change nothing in it.
+          </p>
+        </section>
+
+        <section className="ll-section" aria-labelledby="ll-limits">
+          <div className="ll-section-head">
+            <h2 id="ll-limits" className="ll-h2">
+              What it does not do yet
+            </h2>
+          </div>
+          <div className="ll-strip ll-strip--wide">
+            {PREVIEW_LIMITS.map((l) => (
+              <div key={l.name} className="ll-strip-row">
+                <span className="ll-strip-key">{l.name}</span>
+                <p className="ll-strip-val">{l.says}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="ll-section" aria-labelledby="ll-try">
+          <div className="ll-section-head">
+            <h2 id="ll-try" className="ll-h2">
+              Try it
+            </h2>
+            <p className="ll-note">Hermes 1.0.8 · git · Python 3.9 or newer</p>
+          </div>
+          <p className="ll-cta-note">
+            One command puts the pages in, and one takes them out again. A made-up sample comes with
+            them, so there is something to see. It is free for everything that is not commercial. A
+            business may test it for up to 31 days in a row.
+          </p>
+          {PACK_PUBLIC ? null : (
+            <p className="ll-cta-note ll-cta-note--next">
+              It cannot be downloaded yet. The link to the install page will stand here on the day it
+              is published.
+            </p>
+          )}
+          <div className="ll-cta-row">
+            {PACK_PUBLIC ? (
+              <a className="ll-cta" href={PACK_URL}>
+                Install the preview
+              </a>
+            ) : null}
+            <Link className={PACK_PUBLIC ? "ll-cta ll-cta--quiet" : "ll-cta"} href="/kontakt">
+              Ask a question
+            </Link>
+          </div>
         </section>
 
         <section className="ll-section" aria-labelledby="ll-offer">
@@ -84,6 +133,9 @@ export default function Home() {
             </h2>
             <p className="ll-note">Business customers · one loop per business</p>
           </div>
+          <p className="ll-cta-note ll-offer-note">
+            Separate from the preview. The preview contains none of this.
+          </p>
           {/* Setup first, then Hosted: Karl's answer "setup-first" of 2026-10-02.
             * Order changed, wording not. */}
           <div className="ll-strip">
@@ -125,40 +177,6 @@ export default function Home() {
             <p className="ll-note">Net · EUR · billed via Stripe</p>
           </div>
           <PricingCard />
-        </section>
-
-        <section className="ll-section" aria-labelledby="ll-next">
-          <div className="ll-section-head">
-            <h2 id="ll-next" className="ll-h2">
-              What happens next
-            </h2>
-            <p className="ll-note">Early · {passCount} recorded</p>
-          </div>
-          <p className="ll-cta-note">
-            {/* "real passes" was the same overclaim as the hero's "on real
-              * items", missed on the first pass at it: one of the recorded
-              * passes ran on a fabricated document. Counted, not characterised. */}
-            Nothing to install: a loop is set up and tended for you, on infrastructure we
-            operate. {passCount === "one pass" ? "One pass has" : `${runs.length} passes have`} run
-            on its operator&rsquo;s own admin, the next ones happen in public, and the build is
-            open to read.{" "}
-            {scheduledCount > 0
-              ? "The loop runs on a schedule and writes what it did back to its operator's vault."
-              : "The loop does not run on a schedule yet."}
-          </p>
-          <div className="ll-cta-row">
-            <a className="ll-cta" href="#pricing">
-              Start your loop
-            </a>
-            {REPO_PUBLIC ? (
-              <a
-                className="ll-cta ll-cta--quiet"
-                href="https://github.com/Karl-W-W/lucky-loop"
-              >
-                Read the source
-              </a>
-            ) : null}
-          </div>
         </section>
 
         <section className="ll-closer" aria-label="Closing note">
