@@ -13,9 +13,9 @@ export const PREVIEW_DESCRIPTION =
   "Six pages for the Hermes Agent app: your goals, the decisions that wait for you, and the agents you run in herdr. They only show. No loops yet.";
 
 /* Where the preview was tried. The only place on the site that names it, so a
- * new try (a Mac, say) changes these lines and nothing else. */
+ * new try (Windows, say) changes these lines and nothing else. */
 export const HERMES_VERSION = "1.1.1";
-const TRIED_ON = `Linux only: Hermes ${HERMES_VERSION}, in the desktop window and in the browser version of the app. macOS and Windows were not tried.`;
+const TRIED_ON = `Hermes ${HERMES_VERSION}. On Linux, in the desktop window and in the browser version of the app. On one Mac (macOS 27.0.1, Apple chip), in the desktop window. Windows was not tried.`;
 
 export const PREVIEW_PAGES: { name: string; shows: string }[] = [
   {
