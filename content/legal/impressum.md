@@ -4,7 +4,7 @@
 > Lucky Loop is operated by Karl Würfel, Fuststrasse 4, 80469 München, Germany, a natural person trading under his own name.
 > Contact: karl.wuerfel@icloud.com, phone +49 162 1725555. E-mail is the preferred channel and is usually answered within one working day.
 > Karl Würfel is responsible for the content of this site (§ 18 (2) MStV).
-> Lucky Loop sells to businesses only (§ 14 BGB); it does not contract with consumers and does not take part in consumer arbitration.
+> Nothing is sold on this website at present. Lucky Loop does not take part in consumer arbitration.
 > The closing sections are short notes on liability for the site's own content and for links to third-party sites.
 
 ## Angaben gemäß § 5 DDG
@@ -27,10 +27,9 @@ Am schnellsten erreichen Sie uns per E-Mail; wir antworten in der Regel innerhal
 
 Verantwortlich nach § 18 Abs. 2 MStV: Karl Würfel, Fuststrasse 4, 80469 München.
 
-## Angebot nur für Unternehmer
+## Derzeit kein Verkauf
 
-Die auf dieser Website angebotenen Leistungen richten sich ausschließlich an Unternehmer im Sinne von § 14 BGB.
-Mit Verbrauchern schließen wir keine Verträge. Einzelheiten regeln die Allgemeinen Geschäftsbedingungen.
+Auf dieser Website wird derzeit nichts verkauft.
 
 ## Verbraucherstreitbeilegung
 
@@ -49,4 +48,4 @@ Soweit diese Website auf Websites Dritter verlinkt (etwa auf den Quellcode bei G
 Für die Inhalte der verlinkten Seiten ist der jeweilige Anbieter verantwortlich.
 Werden uns Rechtsverletzungen auf verlinkten Seiten bekannt, entfernen wir den betreffenden Link.
 
-Stand: 27. September 2026
+Stand: 26. Dezember 2026

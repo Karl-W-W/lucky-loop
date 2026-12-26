@@ -1,23 +1,6 @@
 {
-  "schema": 1,
-  "about": "What is sold, to whom, at what price and how it is charged — Karl's numbers of 2026-09-22. CONTENT, not code: scripts/check-legal.mjs refuses a build when a number is missing or zero, when the audience is not business-only, or when the AGB do not carry the same amounts. paymentLink stays empty until Karl pastes a Stripe Payment Link (test mode until the account is verified); while it is empty the price card's button is a mailto.",
-  "currency": "EUR",
-  "audience": "business",
-  "hosted": {
-    "name": "Lucky Loop Hosted",
-    "monthlyEur": 499,
-    "billing": "monthly in advance",
-    "cancellation": "to the end of any month, no minimum term"
-  },
-  "setup": {
-    "name": "Setup of a custom system",
-    "fromEur": 2500,
-    "billing": "one-time, quoted individually before the order, invoiced at order",
-    "refund": "refundable until work begins"
-  },
-  "methods": ["SEPA direct debit", "card"],
-  "processor": "Stripe",
-  "vatNote": "Prices are net; VAT is added where applicable.",
-  "paymentLink": "",
-  "updatedAt": "2026-09-22"
+  "schema": 2,
+  "about": "What is for sale. Nothing, while the early preview is out (Karl, 2026-12-26). While \"offered\" is false, scripts/check-legal.mjs refuses a build whose legal pages still name a price, a paid product or a payment provider. To sell again, restore the earlier version of this file together with the pages and terms that belong to it: they are in the git history.",
+  "offered": false,
+  "updatedAt": "2026-12-26"
 }

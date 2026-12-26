@@ -1,27 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LoopMark from "./components/site/LoopMark";
-import PricingCard from "./components/site/PricingCard";
 import SiteFooter from "./components/site/SiteFooter";
 import { PACK_PUBLIC, PACK_URL, PREVIEW_DESCRIPTION, PREVIEW_LIMITS, PREVIEW_PAGES, PREVIEW_TITLE } from "./lib/preview";
-import { getObjectives } from "./war/data";
 
 // Karl's ruling of 2026-10-02: /war and /loop left the public site (see the
-// redirects in next.config.ts), and the one-time Setup is sold before Hosted.
+// redirects in next.config.ts).
 // Karl's choice of 2026-12-26: the first public launch is the six pages for
 // Hermes as an early preview, and the page says plainly that loops come later.
-
-/* Real-document vs fixture counts come from the derivation
- * scripts/gen-okr-derived.mjs writes into data/okrs.json O3/KR1 at build, the
- * same numbers the legal gate holds the AGB and Kontakt page to.
- * If the derivation is missing the sentence says so instead of guessing. */
-const kr1 = getObjectives()
-  .find((o) => o.id === "O3")
-  ?.keyResults.find((k) => k.id === "KR1");
-const derived = kr1 && kr1.derived ? kr1.derived : null;
-const realPasses = derived ? (derived as { passes?: number }).passes ?? null : null;
-const fixturePasses = derived ? (derived as { fixturesExcluded?: number }).fixturesExcluded ?? null : null;
-const docTypes = derived ? ((derived as { docTypes?: string[] }).docTypes ?? []) : [];
+// While the preview is out the site sells nothing (Karl, 2026-12-26). The former
+// offer, prices and terms are in the git history, in the commit before that change.
 
 export const metadata: Metadata = {
   title: PREVIEW_TITLE,
@@ -37,7 +25,6 @@ export default function Home() {
           <span className="ll-wordmark">Lucky Loop</span>
           <nav className="ll-masthead-nav" aria-label="Primary">
             <a href="#preview">Preview</a>
-            <a href="#pricing">Pricing</a>
             <Link href="/kontakt">Contact</Link>
           </nav>
         </header>
@@ -124,59 +111,6 @@ export default function Home() {
               Ask a question
             </Link>
           </div>
-        </section>
-
-        <section className="ll-section" aria-labelledby="ll-offer">
-          <div className="ll-section-head">
-            <h2 id="ll-offer" className="ll-h2">
-              What is sold
-            </h2>
-            <p className="ll-note">Business customers · one loop per business</p>
-          </div>
-          <p className="ll-cta-note ll-offer-note">
-            Separate from the preview. The preview contains none of this.
-          </p>
-          {/* Setup first, then Hosted: Karl's answer "setup-first" of 2026-10-02.
-            * Order changed, wording not. */}
-          <div className="ll-strip">
-            <div className="ll-strip-row">
-              <span className="ll-strip-key">Setup</span>
-              <p className="ll-strip-val">
-                A custom system when the recurring work is yours alone: we map it, write the
-                playbook, set up the agents and their checks, and hand you the loop running.
-              </p>
-            </div>
-            <div className="ll-strip-row">
-              <span className="ll-strip-key">Hosted</span>
-              <p className="ll-strip-val">
-                A loop of agents that runs a business&rsquo;s recurring admin — mail triage, bills,
-                documents — on infrastructure we operate in Munich, with a human tending it. You
-                step in only for decisions; they reach you as a queue, one word each.
-              </p>
-            </div>
-            <div className="ll-strip-row">
-              <span className="ll-strip-key">Today</span>
-              <p className="ll-strip-val">
-                {/* Every number here is derived at build from committed data and
-                  * is dated by the snapshot it came from. No sentence about
-                  * maturity is typed by hand. The closing clause that pointed at
-                  * /war left with the dashboard (2026-11-13). */}
-                {realPasses !== null && fixturePasses !== null
-                  ? `The operator's own admin runs through it: ${realPasses} real-document ${realPasses === 1 ? "pass" : "passes"} (${docTypes.join(", ")}) and ${fixturePasses} synthetic ${fixturePasses === 1 ? "fixture" : "fixtures"} recorded, and the first customer loops are set up by hand.`
-                  : "The operator's own admin runs through it; the first customer loops are set up by hand."}
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="ll-section" aria-labelledby="ll-pricing">
-          <div className="ll-section-head">
-            <h2 id="ll-pricing" className="ll-h2">
-              Pricing
-            </h2>
-            <p className="ll-note">Net · EUR · billed via Stripe</p>
-          </div>
-          <PricingCard />
         </section>
 
         <section className="ll-closer" aria-label="Closing note">
