@@ -1,27 +1,21 @@
 # Lucky Loop
 
-An agent harness for the admin you'd rather not do — with a **War Room** that
-is public. This repo is both the product and the dashboard we run the company
-on, so what you can read here is what actually ran.
+This is the source of the Lucky Loop website, <https://lucky-loop-one.vercel.app>, and of some tools its owner runs.
 
-**Live:** <https://lucky-loop-one.vercel.app>
+**Lucky Loop is an early preview: six pages for the app of [Hermes Agent](https://github.com/NousResearch/hermes-agent).**
+They show your goals and their numbers, the decisions that wait for you, and the agents you run in [herdr](https://herdr.dev), which is optional. They only show.
+They run no loops yet; agents that keep working until a goal is reached come later, without a date.
 
-- **`/loop`** — the LangGraph agent loop, pass by pass: Perceive → Decide →
-  Act → Evaluate → Adapt. Every pass the loop has made is rendered from the
-  artifact it wrote — the graph definition it executed, the assertion it
-  declared, and how it terminated. Not a demo: real recorded runs.
-- **`/war`** — the War Room: OKR progress (`data/okrs.json`), the Growth
-  Ledger (git commits + Vercel deploys), the loop flow diagram, and a links
-  rail (`data/links.json`). Real data only — no mock telemetry.
+**The preview is not in this repository.** It has its own, `Karl-W-W/lucky-loop-for-hermes`. The website links to it once it
+is published.
 
-The loop runs unattended on a `systemd --user` timer against a local Ollama
-model, and writes its decisions and outcomes back to its operator's vault.
-It does **not** run on Vercel, which has no Python runtime.
+## What is in here
 
-**What this does not yet prove:** the corpus is two documents, and one of them
-is a synthetic fixture written to exercise the redaction gates. Generalisation
-across real document types is unproven, and we would rather say so here than
-let the site imply breadth it hasn't earned.
+- `app/`, `content/`: the website, with its legal pages.
+- `loop/`: a small experiment that sorts the owner's own bills and admin documents with a local model. Its results are in
+  `data/loop-runs.json`. It is not a product and not part of the preview.
+- `hermes/`: the pages the owner uses. They are not the preview: some of what they do depends on the owner's own machines.
+- `app/war/`, `app/loop/`: two old dashboards. They are retired, and their addresses lead to the home page.
 
 ## Develop
 
@@ -31,8 +25,8 @@ npm run dev        # http://localhost:3000
 npm run build      # see below — this is not just `next build`
 ```
 
-`npm run build` runs a `prebuild` of three gates, in order, and a failure in
-**any** of them blocks the build:
+`npm run build` first runs `prebuild`, a row of checks (the whole list is in
+`package.json`). A failure in **any** of them blocks the build. Among them:
 
 1. `scripts/gen-ledger.mjs` — regenerates `data/ledger.json` from `git log`.
 2. `loop/check_artifacts.py` — the redaction gate: refuses to publish loop
@@ -40,7 +34,7 @@ npm run build      # see below — this is not just `next build`
 3. `langflow/gen-flow.py --check-drift` — the drift gate: refuses to ship a
    canvas that no longer matches the source it documents.
 
-Gates 2 and 3 need `python3` on PATH. A fresh clone also has no commit-time
+Checks 2 and 3 need `python3` on PATH. A fresh clone also has no commit-time
 redaction gate until you run `git config core.hooksPath .githooks` once —
 that setting is local and cannot be committed.
 

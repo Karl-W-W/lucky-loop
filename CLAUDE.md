@@ -14,6 +14,25 @@ dashboard we run the company on.
 > `archive/mac-scaffold-2026-07-22` must never reach origin, because a public
 > repo serves unreachable objects by SHA and that would be irreversible.
 
+## The site shows the early preview and sells nothing (Karl, 2026-12-26)
+
+Two answers of Karl's on 2026-12-26 replace the offer below. **The first public launch is
+the six pages for Hermes Agent as an early preview**, and the site says plainly that they
+run no loops yet. **The site sells nothing while the preview is out.** The loop in `loop/`
+is the owner's own experiment, not the product: do not describe Lucky Loop as a helper for
+mail, bills or admin in public text.
+
+- The preview's words live in `app/lib/preview.ts` and follow the README of
+  `lucky-loop-for-hermes`. Change both together. `PACK_PUBLIC` turns true only when that
+  repository is really public.
+- `"offered": false` in `data/pricing.json` is the switch. While it is false the legal gate
+  refuses a legal page that names a price, a paid product or a payment provider, and any
+  extra field in that file (`scripts/legal-offer.mjs`, tests: `npm run test:legal`). Selling
+  again means restoring the earlier price card, terms and privacy text from the git history.
+
+The next section is the state before that day; its rules on content, privacy and the
+payment link hold again when something is sold.
+
 ## The Stripe-minimum pages (2026-09-22): price card, Impressum, Datenschutz, AGB, Kontakt
 
 Karl's word on 2026-09-22 was **finish-first**: the site carries what a payment

@@ -88,8 +88,8 @@ export default function LoopPage() {
             <Link href="/" className="underline underline-offset-4 hover:opacity-80">
               home
             </Link>
-            <Link href="/#pricing" className="underline underline-offset-4 hover:opacity-80">
-              pricing
+            <Link href="/#preview" className="underline underline-offset-4 hover:opacity-80">
+              preview
             </Link>
             <Link href="/war" className="underline underline-offset-4 hover:opacity-80">
               war room

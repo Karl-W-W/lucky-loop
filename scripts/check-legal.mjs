@@ -12,6 +12,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { notOfferedProblems, offerHits } from "./legal-offer.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PAGES = ["impressum", "datenschutz", "agb", "kontakt"];
@@ -37,6 +38,12 @@ for (const k of ["name", "street", "city", "country", "email", "responsible"]) n
 if (impressum.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(impressum.email)) problems.push("data/impressum.json: email is not an address");
 
 const pricing = JSON.parse(read("data/pricing.json") || "{}");
+// Two states, never a mix (Karl, 2026-12-26: nothing is sold while the preview is out).
+// `offered: false` must be written out; a missing field is not "nothing for sale".
+const selling = pricing.offered !== false;
+if (selling && typeof pricing.hosted !== "object" && typeof pricing.setup !== "object") problems.push("data/pricing.json: neither `offered: false` nor an offer");
+if (!selling) for (const p of notOfferedProblems(pricing)) problems.push(`data/pricing.json: ${p}`);
+if (selling) {
 if (pricing.currency !== "EUR") problems.push("data/pricing.json: currency must be EUR");
 if (pricing.audience !== "business") problems.push("data/pricing.json: audience must be \"business\" (B2B only, Karl 2026-09-22)");
 if (!Number.isInteger(pricing.hosted?.monthlyEur) || pricing.hosted.monthlyEur <= 0) problems.push("data/pricing.json: hosted.monthlyEur must be a positive integer");
@@ -44,6 +51,7 @@ if (!Number.isInteger(pricing.setup?.fromEur) || pricing.setup.fromEur <= 0) pro
 if (!Array.isArray(pricing.methods) || pricing.methods.length === 0) problems.push("data/pricing.json: methods is empty");
 if (typeof pricing.paymentLink !== "string" || (pricing.paymentLink && !/^https:\/\/(buy|checkout)\.stripe\.com\//.test(pricing.paymentLink)))
   problems.push("data/pricing.json: paymentLink must be empty or a https://buy.stripe.com/… or https://checkout.stripe.com/… URL");
+}
 
 const texts = {};
 for (const page of PAGES) {
@@ -66,8 +74,12 @@ for (const page of ["impressum", "kontakt"]) {
   if (impressum.phone && !s.includes(impressum.phone)) problems.push(`content/legal/${page}.md: does not carry data/impressum.json "phone" (${impressum.phone})`);
   if (impressum.phone && /Telefonnummer gibt es nicht|no phone (line|number)/i.test(s)) problems.push(`content/legal/${page}.md: says there is no phone, but data/impressum.json has one`);
 }
+// Nothing for sale: no legal page may still name a price, a paid product or a payment provider.
+// What counts as one is in scripts/legal-offer.mjs, with its own tests.
+if (!selling) for (const page of PAGES) for (const hit of offerHits(texts[page] || ""))
+  problems.push(`content/legal/${page}.md: says "${hit}", but data/pricing.json says nothing is offered`);
 // The AGB must carry the same amounts the price card shows.
-if (texts.agb) {
+if (selling && texts.agb) {
   const m = String(pricing.hosted?.monthlyEur ?? ""), s = String(pricing.setup?.fromEur ?? "");
   const sDot = s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   if (m && !texts.agb.includes(m)) problems.push(`content/legal/agb.md: does not state the monthly price ${m}`);
@@ -123,7 +135,7 @@ try {
   const okrs = JSON.parse(read("data/okrs.json") || "{}");
   const kr1 = (okrs.objectives || []).find((o) => o.id === "O3")?.keyResults?.find((k) => k.id === "KR1");
   const d = kr1 && kr1.derived;
-  if (d && Number.isInteger(d.passes)) problems.push(...maturityProblems(texts, d));
+  if (selling && d && Number.isInteger(d.passes)) problems.push(...maturityProblems(texts, d));
 } catch (e) { problems.push(`data/okrs.json: unreadable for the maturity check (${e.message})`); }
 
 if (problems.length) {
@@ -131,4 +143,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`check-legal: ok — impressum ${impressum.name} · hosted €${pricing.hosted.monthlyEur}/month · setup from €${pricing.setup.fromEur} · ${PAGES.length} legal pages · paymentLink ${pricing.paymentLink ? "set" : "empty (mailto)"}`);
+console.log(`check-legal: ok — impressum ${impressum.name} · ${selling ? `hosted €${pricing.hosted.monthlyEur}/month · setup from €${pricing.setup.fromEur} · paymentLink ${pricing.paymentLink ? "set" : "empty (mailto)"}` : "nothing offered for sale"} · ${PAGES.length} legal pages`);

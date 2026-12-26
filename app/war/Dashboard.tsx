@@ -225,7 +225,7 @@ export default function Dashboard({ anchor }: { anchor: number }) {
           {/* The legal links every stranger-facing page carries (2026-09-22). A
             * link row inside the existing footer, not a second footer. */}
           <nav className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Legal and site links">
-            <Link href="/#pricing" className="underline underline-offset-4 hover:opacity-80">pricing</Link>
+            <Link href="/#preview" className="underline underline-offset-4 hover:opacity-80">preview</Link>
             <Link href="/impressum" className="underline underline-offset-4 hover:opacity-80">Impressum</Link>
             <Link href="/datenschutz" className="underline underline-offset-4 hover:opacity-80">Datenschutz</Link>
             <Link href="/agb" className="underline underline-offset-4 hover:opacity-80">AGB</Link>

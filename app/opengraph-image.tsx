@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { PREVIEW_TITLE } from "./lib/preview";
 
 /* The share card. For a build-in-public launch this is the FIRST thing almost
  * anyone sees — a link unfurled in X, Slack, LinkedIn or Discord — long before
@@ -17,8 +18,7 @@ import { ImageResponse } from "next/og";
  * The day-after rule says a derived display needs a defined state for after the
  * boundary; the honest state for an uncacheable number is not to publish it. */
 
-export const alt =
-  "Lucky Loop — an agent harness for the admin you'd rather not do";
+export const alt = PREVIEW_TITLE;
 
 export const size = { width: 1200, height: 630 };
 
@@ -90,7 +90,7 @@ export default function Image() {
               maxWidth: 940,
             }}
           >
-            An agent harness for the admin you&rsquo;d rather not do.
+            See your goals, your decisions and your agents in one place.
           </div>
           <div
             style={{
@@ -101,15 +101,14 @@ export default function Image() {
               maxWidth: 900,
             }}
           >
-            It reads what piles up, decides what each item is, files it, and
-            checks its own work — in public, pass by pass.
+            Six pages for the Hermes Agent app. They only show. They run no loops yet.
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ display: "flex", width: 56, height: 2, background: BRASS }} />
           <div style={{ display: "flex", fontSize: 24, color: BRASS, letterSpacing: 1 }}>
-            Building in public
+            Early preview
           </div>
         </div>
       </div>

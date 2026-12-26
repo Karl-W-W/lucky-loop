@@ -80,7 +80,7 @@ body {
  * Design system carried over from the retired luckyloop-site: field/ink/pine/
  * clover/brass, ONE light theme page-wide, ALL-SHARP corners, hairline rules,
  * sans for display and mono for ledger-ish labels. Brass has a budget of
- * exactly two uses on the page: .ll-brass-tick and .ll-closer-rule.
+ * one use on the page: .ll-closer-rule.
  * ------------------------------------------------------------------------- */
 .ll-home {
   color-scheme: light;
@@ -230,73 +230,6 @@ body {
   color: var(--ll-ink-2);
 }
 
-/* --- the loop rail -------------------------------------------------------- */
-.ll-home .ll-rail {
-  display: grid;
-  grid-template-columns: 1fr;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.ll-home .ll-rail-node {
-  display: flex;
-  flex-direction: column;
-  gap: 0.0625rem;
-  padding: 0.625rem 0 0.625rem 0.875rem;
-  border-left: 1px solid var(--ll-hairline);
-}
-
-.ll-home .ll-rail-index {
-  font-family: var(--ll-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--ll-ink-2);
-}
-
-.ll-home .ll-rail-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ll-pine);
-}
-
-.ll-home .ll-rail-hint {
-  font-size: 0.875rem;
-  color: var(--ll-ink-2);
-}
-
-.ll-home .ll-rail-return {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.125rem;
-  font-family: var(--ll-mono);
-  font-size: 0.75rem;
-  color: var(--ll-ink-2);
-}
-
-.ll-home .ll-brass-tick {
-  width: 0.5rem;
-  height: 0.5rem;
-  flex: none;
-  background: var(--ll-brass);
-}
-
-@media (min-width: 45rem) {
-  .ll-home .ll-rail {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-top: 1px solid var(--ll-hairline);
-  }
-
-  .ll-home .ll-rail-node {
-    padding: 0.875rem 0.75rem 0.25rem 0.875rem;
-  }
-
-  .ll-home .ll-rail-return {
-    justify-content: flex-end;
-  }
-}
-
 /* --- where to look -------------------------------------------------------- */
 .ll-home .ll-strip {
   border: 1px solid var(--ll-hairline);
@@ -321,6 +254,15 @@ body {
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ll-pine);
+}
+
+/* Rows whose names are longer than one word: one column for all of them. */
+.ll-home .ll-strip--wide .ll-strip-key {
+  min-width: 9.5rem;
+}
+
+.ll-home .ll-cta-note--next {
+  margin-top: 0.75rem;
 }
 
 .ll-home .ll-strip-key--pending {
@@ -406,8 +348,7 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
- * Stripe-minimum (2026-09-22): masthead nav, the offer strip reuses .ll-strip,
- * the price card, the legal document pages and the site footer. Additive; all
+ * Stripe-minimum (2026-09-22): masthead nav, the legal document pages and the site footer. Additive; all
  * under .ll-home except .ll-footer, which /loop and /war also render on their
  * dark theme, so it carries its own tokens.
  * ------------------------------------------------------------------------- */
@@ -440,94 +381,6 @@ body {
 }
 .ll-home .ll-masthead-nav a:hover { text-decoration-color: var(--ll-pine); }
 
-/* --- price card ----------------------------------------------------------- */
-.ll-home .ll-price {
-  border: 1px solid var(--ll-pine);
-  padding: 1.5rem 1.25rem;
-  background: var(--ll-field);
-  scroll-margin-top: 1.5rem;
-}
-@media (min-width: 40rem) { .ll-home .ll-price { padding: 2.25rem 2rem; } }
-.ll-home .ll-price-name {
-  font-family: var(--ll-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ll-ink-2);
-  margin: 0 0 0.5rem;
-}
-.ll-home .ll-price-amount {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  margin: 0;
-}
-.ll-home .ll-price-numeral {
-  font-size: clamp(3rem, 12vw, 5.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  color: var(--ll-pine);
-}
-.ll-home .ll-price-per { font-size: 1rem; color: var(--ll-ink-2); }
-.ll-home .ll-price-rule {
-  display: block;
-  width: 4rem;
-  height: 2px;
-  background: var(--ll-brass);
-  margin: 1rem 0 1.1rem;
-}
-.ll-home .ll-price-included { margin: 0 0 1.25rem; max-width: 40rem; }
-.ll-home .ll-price-setup {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.15rem;
-  margin: 0;
-  padding: 0.9rem 0 0;
-  border-top: 1px solid var(--ll-hairline-soft);
-}
-@media (min-width: 40rem) {
-  .ll-home .ll-price-setup { grid-template-columns: auto auto 1fr; gap: 0.25rem 1rem; align-items: baseline; }
-}
-/* Setup leads the card since 2026-11-13 (Karl, setup-first): the hairline moves
- * below it, so it separates Setup from the Hosted price that follows. */
-.ll-home .ll-price-setup--first {
-  padding: 0 0 0.9rem;
-  margin: 0 0 1.1rem;
-  border-top: 0;
-  border-bottom: 1px solid var(--ll-hairline-soft);
-}
-.ll-home .ll-price-setup-name { font-weight: 600; color: var(--ll-pine); }
-.ll-home .ll-price-setup-amount { font-family: var(--ll-mono); font-size: 0.95rem; color: var(--ll-pine); }
-.ll-home .ll-price-setup-note { font-size: 0.875rem; color: var(--ll-ink-2); }
-.ll-home .ll-price-terms {
-  margin: 1.5rem 0 0;
-  padding: 0;
-  border-top: 1px solid var(--ll-hairline);
-}
-.ll-home .ll-price-terms > div {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr;
-  gap: 0.75rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--ll-hairline-soft);
-  font-size: 0.9rem;
-}
-.ll-home .ll-price-terms dt {
-  font-family: var(--ll-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ll-ink-2);
-  padding-top: 0.15rem;
-}
-.ll-home .ll-price-terms dd { margin: 0; }
-.ll-home .ll-price-terms a,
-.ll-home .ll-doc a,
-.ll-home .ll-strip-val a { color: var(--ll-pine); text-decoration: underline; text-decoration-color: var(--ll-hairline); text-underline-offset: 0.2em; }
-.ll-home .ll-price .ll-cta-row { margin-top: 1.5rem; }
-.ll-home .ll-price-foot { margin: 0.9rem 0 0; font-size: 0.8125rem; color: var(--ll-ink-2); }
 
 /* --- legal document pages ------------------------------------------------- */
 .ll-home .ll-doc { max-width: 44rem; margin-top: 2rem; }

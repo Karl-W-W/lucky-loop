@@ -4,9 +4,8 @@
 > The site is operated by Karl Würfel, München, Germany (karl.wuerfel@icloud.com). It sets no cookies that need consent, runs no analytics, loads nothing from third parties and has no login.
 > Hosting: Vercel Inc. (USA) keeps short-lived server logs (IP address, time, URL, browser) to deliver the site securely. Vercel is listed under the EU-US Data Privacy Framework and bound by its DPA.
 > If you e-mail us, your message is stored in our mailbox at Apple iCloud (Apple Distribution International Ltd., Ireland) and kept only as long as needed, or as long as tax law requires.
-> If a business customer orders, payment runs through Stripe Payments Europe Ltd (Dublin). Card and SEPA details go to Stripe, never to us. Stripe is an independent controller for the payment.
-> Customer documents of the hosted service are processed on our own always-on machine in Munich with locally run language models (Ollama); no cloud AI service receives them today.
-> A data processing agreement (Art. 28 GDPR) is concluded before any customer data is processed. Today there is no customer, so no customer documents are processed.
+> Nothing is sold on this website at present, so no payment data is processed.
+> The early preview for Hermes Agent runs on your own machine. Its pages send us no data.
 > You can access, rectify, erase, restrict and port your data, object to processing, and complain to the Bavarian data protection authority (BayLDA, Ansbach). We answer within one month.
 
 ## 1. Verantwortlicher
@@ -102,7 +101,7 @@ gegebenenfalls Ihren Namen und Ihre Signatur sowie Datum und Uhrzeit.
 
 Wir nutzen diese Daten, um Ihre Anfrage zu beantworten.
 
-- Geht es um einen Vertrag mit uns oder um dessen Anbahnung (zum Beispiel eine Frage zum Angebot oder zur Abrechnung), ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO.
+- Geht es um einen Vertrag mit uns oder um dessen Anbahnung (zum Beispiel eine Frage zur Lizenz), ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO.
 - In allen anderen Fällen ist Rechtsgrundlage unser berechtigtes Interesse daran, Anfragen zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).
 
 ### E-Mail-Anbieter (Apple iCloud)
@@ -126,83 +125,16 @@ Wir löschen Ihre Anfrage, sobald sie erledigt ist und sich aus dem Kontakt kein
 E-Mails, die zu einem Vertrag gehören (Geschäftsbriefe, Rechnungen, Buchungsbelege), müssen wir nach Handels- und Steuerrecht aufbewahren
 (je nach Art des Dokuments sechs bis zehn Jahre, § 147 AO, § 257 HGB). Rechtsgrundlage für diese Aufbewahrung ist Art. 6 Abs. 1 lit. c DSGVO.
 
-## 7. Zahlungen (Stripe)
+## 7. Kein Verkauf, keine Zahlungsdaten
 
-Dieser Abschnitt gilt nur, wenn Sie als Unternehmer (§ 14 BGB) über einen Bezahlvorgang (Checkout) Lucky Loop Hosted oder eine Einrichtung bestellen.
-Beim bloßen Besuch der Website findet keine Zahlungsverarbeitung statt.
+Auf dieser Website wird derzeit nichts verkauft. Es gibt keinen Bezahlvorgang, und wir verarbeiten keine Zahlungsdaten.
+Wir nehmen derzeit auch keine Dokumente von Kunden zur Verarbeitung an.
 
-### Zahlungsdienstleister
+## 8. Die Vorschau für Hermes Agent
 
-Zahlungen wickeln wir über folgenden Anbieter ab:
-
-- Stripe Payments Europe, Ltd.
-- 1 Grand Canal Street Lower
-- Grand Canal Dock, Dublin
-- Irland
-
-Datenschutzerklärung von Stripe: [stripe.com/de/privacy](https://stripe.com/de/privacy)
-
-### Welche Daten anfallen
-
-Beim Checkout geben Sie Ihre Zahlungsdaten direkt bei Stripe ein. Stripe verarbeitet dabei:
-
-- Name, Firma, E-Mail-Adresse und gegebenenfalls Rechnungsadresse,
-- Zahlungsdaten: bei Kartenzahlung die Kartendaten, bei SEPA-Lastschrift die IBAN und das Lastschriftmandat,
-- Betrag, Währung, Zeitpunkt und gewähltes Produkt (Lucky Loop Hosted oder Einrichtung),
-- technische Daten Ihres Geräts und Ihrer Verbindung (zum Beispiel IP-Adresse), die Stripe zur Betrugsprävention erhebt.
-
-**Vollständige Kartennummern oder Kontodaten erreichen uns nicht.** Wir erhalten von Stripe nur das, was wir für die Abwicklung brauchen:
-Name, E-Mail-Adresse, Rechnungsadresse, Betrag, Zahlungsstatus, Zahlungsart, die letzten Ziffern der Karte bzw. IBAN und eine Kundenkennung von Stripe.
-Bei einem Abonnement speichert Stripe Ihr Zahlungsmittel, damit die monatliche Zahlung eingezogen werden kann.
-
-### Zweck und Rechtsgrundlage
-
-Die Verarbeitung ist nötig, um den Vertrag mit Ihnen abzuschließen und abzurechnen (Art. 6 Abs. 1 lit. b DSGVO).
-Rechnungs- und Buchungsdaten bewahren wir außerdem auf, weil das Handels- und Steuerrecht es verlangt (Art. 6 Abs. 1 lit. c DSGVO, § 147 AO, § 257 HGB, § 14b UStG).
-
-Für die Zahlungsabwicklung ist Stripe eigenständiger Verantwortlicher im Sinne der DSGVO, insbesondere für Betrugsprävention, eigene gesetzliche Pflichten
-und die Abwicklung mit Banken und Kartennetzen. Einzelheiten stehen in der Datenschutzerklärung von Stripe.
-
-### Drittlandübermittlung
-
-Stripe Payments Europe, Ltd. kann Daten an andere Stripe-Gesellschaften übermitteln, darunter Stripe, Inc. in den USA.
-Stripe stützt solche Übermittlungen nach eigenen Angaben auf die EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).
-
-### Speicherdauer
-
-Vertrags- und Abrechnungsdaten speichern wir für die Dauer des Vertrags und danach so lange, wie gesetzliche Aufbewahrungsfristen es verlangen
-(je nach Art des Dokuments sechs bis zehn Jahre). Wie lange Stripe Daten speichert, regelt Stripe in seiner Datenschutzerklärung.
-
-## 8. Gehosteter Dienst Lucky Loop (Kunden)
-
-Dieser Abschnitt betrifft nur Kunden, die den gehosteten Dienst Lucky Loop nutzen. Auf der Website selbst findet keine dieser Verarbeitungen statt.
-
-### Vertragsdaten
-
-Von Kunden verarbeiten wir die Daten, die für den Vertrag nötig sind: Name, Firma, E-Mail-Adresse, Rechnungsadresse, gebuchtes Produkt und Zahlungsstatus
-(Art. 6 Abs. 1 lit. b DSGVO). Für die Aufbewahrung gilt Abschnitt 7.
-
-### Dokumente der Kunden – Auftragsverarbeitung
-
-Lucky Loop bearbeitet für Kunden wiederkehrende Aufgaben wie das Sichten von E-Mails, Rechnungen, Belegen und Verwaltungspost.
-Dabei verarbeiten wir die Dokumente und Daten, die der Kunde dem Dienst übergibt. Das können auch personenbezogene Daten Dritter sein
-(zum Beispiel Absender von Post oder Rechnungssteller des Kunden).
-
-Für diese Daten bleibt der Kunde Verantwortlicher im Sinne der DSGVO. Wir handeln als Auftragsverarbeiter (Art. 28 DSGVO) und nur nach den Weisungen des Kunden.
-Vor Beginn der Verarbeitung von Kundendaten schließen die Parteien einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.
-Darin werden Gegenstand und Dauer der Verarbeitung, Art der Daten, technische und organisatorische Maßnahmen, Unterauftragsverarbeiter, Speicherort und Löschfristen geregelt.
-Ohne diesen Vertrag beginnen wir nicht mit der Verarbeitung.
-
-### Wo und womit die Verarbeitung stattfindet
-
-Die Dokumente der Kunden werden auf unserem eigenen, dauerhaft laufenden Rechner in München, Deutschland, verarbeitet,
-und zwar mit lokal auf diesem Rechner ausgeführten Sprachmodellen (Ollama). Kein Cloud-KI-Dienst erhält heute Kundendokumente.
-Die Dokumente werden nicht auf den Servern dieser Website (Vercel) gespeichert.
-
-### Stand heute
-
-Zum Stand dieser Erklärung (22. September 2026) nutzt noch kein Kunde den gehosteten Dienst. Es werden daher derzeit keine Kundendokumente verarbeitet.
-Wir aktualisieren diesen Abschnitt, sobald sich das ändert.
+Die Vorschau ist Software, die Sie auf Ihrem eigenen Rechner installieren. Ihre Seiten lesen Dateien und Angaben auf diesem Rechner und senden uns keine Daten.
+Wird sie über GitHub heruntergeladen, gilt dafür die Datenschutzerklärung von GitHub (Abschnitt 9).
+Hermes Agent selbst ist Software eines anderen Anbieters; was sie mit Daten tut, bestimmt dieser Anbieter.
 
 ## 9. Quellcode und Links
 
@@ -219,12 +151,9 @@ Auf dieser Website findet keine automatisierte Entscheidungsfindung im Einzelfal
 Wir geben Ihre Daten nur an die in dieser Erklärung genannten Dienstleister weiter, und nur so weit, wie es für den jeweiligen Zweck nötig ist:
 
 - Vercel Inc., USA – Hosting (Abschnitt 4); EU-US Data Privacy Framework und Data Processing Addendum mit EU-Standardvertragsklauseln,
-- Apple Distribution International Ltd., Irland – E-Mail (Abschnitt 6); mögliche Übermittlung an Apple Inc., USA, auf Grundlage der EU-Standardvertragsklauseln,
-- Stripe Payments Europe, Ltd., Irland – Zahlungen (Abschnitt 7); mögliche Übermittlung an Stripe, Inc., USA, auf Grundlage der EU-Standardvertragsklauseln.
+- Apple Distribution International Ltd., Irland – E-Mail (Abschnitt 6); mögliche Übermittlung an Apple Inc., USA, auf Grundlage der EU-Standardvertragsklauseln.
 
 Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind, zum Beispiel an Finanzbehörden (Art. 6 Abs. 1 lit. c DSGVO).
-
-Für den gehosteten Dienst setzen wir heute keinen weiteren Dienstleister ein; die Sprachmodelle laufen auf unserem Rechner in München (Abschnitt 8).
 
 ## 12. Ihre Rechte
 
@@ -269,17 +198,16 @@ Sie können sich auch an die Aufsichtsbehörde Ihres Wohnorts oder Arbeitsorts w
 
 Um diese Website zu besuchen, müssen Sie uns keine Daten geben. Die Server-Logs (Abschnitt 4) fallen technisch bedingt an.
 
-Wenn Sie einen Vertrag mit uns schließen wollen, brauchen wir die Daten, die für Abschluss, Leistung und Abrechnung nötig sind (Abschnitte 7 und 8).
-Ohne sie können wir den Vertrag nicht schließen. Eine gesetzliche Pflicht, uns Daten zu geben, besteht nicht.
+Eine gesetzliche Pflicht, uns Daten zu geben, besteht nicht. Wenn Sie uns schreiben, brauchen wir Ihre E-Mail-Adresse, um zu antworten.
 
 ## 15. Sicherheit
 
 Die Website wird ausschließlich verschlüsselt über HTTPS (TLS) ausgeliefert. Sie erkennen das am Schloss-Symbol in der Adresszeile Ihres Browsers.
-Daten, die Sie an uns oder an Stripe senden, sind auf dem Übertragungsweg verschlüsselt.
+Daten, die Sie über diese Website übermitteln, sind auf dem Übertragungsweg verschlüsselt.
 
 ## 16. Änderungen dieser Erklärung
 
 Wir passen diese Datenschutzerklärung an, wenn sich die Website, die eingesetzten Dienstleister oder die Rechtslage ändern.
 Es gilt jeweils die hier veröffentlichte Fassung. Das Datum der aktuellen Fassung steht am Ende der Seite.
 
-Stand: 27. September 2026
+Stand: 26. Dezember 2026

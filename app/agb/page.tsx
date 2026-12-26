@@ -7,20 +7,20 @@ import LegalPage from "@/app/components/site/LegalPage";
 export const metadata: Metadata = {
   title: "AGB — Lucky Loop",
   description:
-    "Allgemeine Geschäftsbedingungen für Lucky Loop Hosted und die Einrichtung: Leistung, Preise, Zahlung, Laufzeit, Kündigung, Erstattung, Haftung. Nur für Unternehmer. Terms for business customers.",
+    "Auf dieser Website wird derzeit nichts verkauft. Was das für AGB heißt und welche Lizenz für die Vorschau gilt. Nothing is sold here at present.",
   openGraph: {
     type: "website",
     siteName: "Lucky Loop",
     url: "/agb",
     title: "AGB — Lucky Loop",
     description:
-      "Allgemeine Geschäftsbedingungen für Lucky Loop Hosted und die Einrichtung: Leistung, Preise, Zahlung, Laufzeit, Kündigung, Erstattung, Haftung. Nur für Unternehmer. Terms for business customers.",
+      "Auf dieser Website wird derzeit nichts verkauft. Was das für AGB heißt und welche Lizenz für die Vorschau gilt. Nothing is sold here at present.",
   },
   twitter: {
     card: "summary_large_image",
     title: "AGB — Lucky Loop",
     description:
-      "Allgemeine Geschäftsbedingungen für Lucky Loop Hosted und die Einrichtung: Leistung, Preise, Zahlung, Laufzeit, Kündigung, Erstattung, Haftung. Nur für Unternehmer. Terms for business customers.",
+      "Auf dieser Website wird derzeit nichts verkauft. Was das für AGB heißt und welche Lizenz für die Vorschau gilt. Nothing is sold here at present.",
   },
 };
 

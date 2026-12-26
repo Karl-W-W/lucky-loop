@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "./lib/site";
+import { PREVIEW_DESCRIPTION, PREVIEW_TITLE } from "./lib/preview";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,22 +34,19 @@ export const metadata: Metadata = {
   // without it a relative URL-based metadata field is a build error.
   metadataBase: new URL(SITE_URL),
   title: "Lucky Loop",
-  description:
-    "An agent harness being built in public: an autonomous loop for everyday admin.",
+  description: PREVIEW_DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: "Lucky Loop",
     locale: "en",
     url: "/",
-    title: "Lucky Loop — an agent harness for the admin you'd rather not do",
-    description:
-      "An agent harness being built in public: an autonomous loop for everyday admin.",
+    title: PREVIEW_TITLE,
+    description: PREVIEW_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lucky Loop — an agent harness for the admin you'd rather not do",
-    description:
-      "An agent harness being built in public: an autonomous loop for everyday admin.",
+    title: PREVIEW_TITLE,
+    description: PREVIEW_DESCRIPTION,
   },
 };
 

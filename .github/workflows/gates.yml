@@ -114,6 +114,9 @@ jobs:
       - name: legal gate (no placeholder reaches a legal page)
         run: node scripts/check-legal.mjs
 
+      - name: legal gate — its own tests (every way to write a price is refused)
+        run: node --test scripts/legal-offer.test.mjs
+
       - name: install
         run: npm ci
 
